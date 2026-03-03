@@ -26,21 +26,19 @@ description: 指导在前端项目中按团队规范创建和维护路由，包�
 
 ```text
 src/views/login/
-  ├─ Page.vue              # 页面主组件
-  └─ index.module.scss     # 样式文件（必须是 .module.scss）
+  └─ index.vue              # 页面主组件
 ```
 
 **关键要求**：
-- 样式文件后缀：`index.module.scss`（非 `.scss`）
-- 组件导出：默认导出 `Page` 组件
+- 组件导出：默认导出 `index.vue` 组件
 - 目录名：`kebab-case`
 
 ---
 
-## 步骤 1：创建 Page 组件
+## 步骤 1：创建 index.vue 组件
 
 ```vue
-<!-- src/views/login/Page.vue -->
+<!-- src/views/login/index.vue -->
 <template>
   <div class="login-page">
     LoginPage
@@ -58,7 +56,7 @@ src/views/login/
 ```
 
 **验证点**：
-- [ ] 文件名为 `Page.vue`
+- [ ] 文件名为 `index.vue` 
 - [ ] 样式使用 `<style scoped lang="scss">` 包裹
 - [ ] 默认导出组件
 
@@ -76,7 +74,7 @@ const router = createRouter({
   routes: [
     {
       path: '/login',
-      component: () => import(/* webpackChunkName: "login" */ '@/views/login/Page.vue'),
+      component: () => import(/* webpackChunkName: "login" */ '@/views/login/index.vue'),
       meta: {
         isAuthenticated: true,  // 根据实际需求设置
       },
@@ -91,7 +89,7 @@ export default router;
 **验证点**：
 - [ ] 只在唯一路由入口注册
 - [ ] 使用动态导入实现懒加载
-- [ ] 导入路径正确 `@/views/login/Page.vue`
+- [ ] 导入路径正确 `@/views/login/index.vue`
 
 ---
 
@@ -101,7 +99,7 @@ export default router;
 
 ```text
 src/views/<view-name>/
-  └─ Page.vue              ✓
+  └─ index.vue              ✓
 ```
 
 **快速验证命令**：
@@ -120,7 +118,7 @@ ls -la src/views/<view-name>/
 
 ```text
 src/views/ai-editor/
-  ├─ Page.vue
+  ├─ index.vue
   └─ components/           # 页面专用组件
       └─ xxx/
           └─ index.vue
@@ -137,7 +135,7 @@ src/views/ai-editor/
 创建完成后，逐项核对：
 
 - [ ] 页面目录名为 `kebab-case`
-- [ ] 存在 `Page.vue`
+- [ ] 存在 `index.vue`
 - [ ] 样式使用 `<style scoped lang="scss">` 包裹
 - [ ] 路由在唯一入口文件注册
 - [ ] 使用动态导入实现懒加载
