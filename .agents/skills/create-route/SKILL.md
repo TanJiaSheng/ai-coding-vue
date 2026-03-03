@@ -10,11 +10,11 @@ description: 指导在前端项目中按团队规范创建和维护路由，包�
 在开始创建之前，请务必阅读以下关键规范：
 
 **必读规范**：
-- `.agents/rules/03-项目结构.md` - 目录结构要求（特别是 `index.module.scss`）
+- `.agents/rules/03-项目结构.md` - 目录结构要求
 - `.agents/rules/06-路由规范.md` - 路由配置约束
 
 **常见错误警告**：
-- 样式文件必须使用 `.module.scss` 后缀，禁止使用 `.scss`
+- 样式必须放在 `.vue` 文件中，使用 `<style scoped lang="scss">` 包裹，禁止使用全局样式
 - 页面目录名使用 `kebab-case`，例如 `login`、`ai-editor`
 - 必须在全局唯一路由入口注册，禁止多处维护同一条路由
 
