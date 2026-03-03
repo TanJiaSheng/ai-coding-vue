@@ -49,11 +49,11 @@ description: 通用创建提案技能。根据需求是否有设计稿或 UI 描
 若交付形态是**页面**或**功能组件**，根据 `.agents/rules/04-组件规范.md` 判断组件放置位置：
 
 - 多处复用 → `src/components/<name>/`
-- 单页或单能力内使用 → `src/routes/<page>/components/<name>/` 或对应功能目录下
+- 单页或单能力内使用 → `src/views/<page>/components/<name>/` 或对应功能目录下
 
 涉及页面时，常见约定：
 
-- 样式文件使用 `.module.scss`
+- 样式使用 `<style scoped lang="scss">` 放在 `.vue` 文件中
 - `interfaces/` 下为文件夹，含 `model.ts`、`api.ts`
 - 图标/图片未定时用占位元素（见 `.agents/rules/08-通用约束.md`）
 
@@ -86,8 +86,8 @@ description: 通用创建提案技能。根据需求是否有设计稿或 UI 描
 
 按**交付形态**与**条件**勾选任务，例如：
 
-- **新页面**：路由目录、Page、Loader、`index.module.scss`、与布局一致的结构；若有分析清单则写「依据 xxx-UI分析清单 实现」。
-- **功能组件**：组件目录、`index.tsx`、`index.module.scss`、占位与规范。
+- **新页面**：页面目录、Page.vue、使用 `<style scoped lang="scss">` 包裹样式、与布局一致的结构；若有分析清单则写「依据 xxx-UI分析清单 实现」。
+- **功能组件**：组件目录、`index.vue`、使用 `<style scoped lang="scss">` 包裹样式、占位与规范。
 - **接口/数据层**：`interfaces/<feature>/`、`http/<feature>.ts` 或 mock。
 - **UI 还原验收**：若有设计稿且产出了分析清单，可在 tasks 末尾加「实现后使用 `.agents/skills/ui-verification/SKILL.md` 进行 UI 还原验收，产出问题清单并反思分析不足」。
 

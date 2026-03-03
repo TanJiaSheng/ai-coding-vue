@@ -134,15 +134,62 @@ export const deleteBanner = async (id: number) => {
 
 ## 步骤 5：在业务代码中使用
 
-在组件或 store 中使用时：
+在 Vue3 组件中使用时：
+
+```vue
+<template>
+  <div>
+    <!-- 组件内容 -->
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, onMounted } from 'vue';
+import { getBannerList } from '@/http/banner';
+import type { Banner } from '@/interfaces/banner/model';
+
+const banners = ref<Banner[]>([]);
+const total = ref(0);
+
+const loadBanners = async () => {
+  const res = await getBannerList({ page: 1, pageSize: 10 });
+  banners.value = res.list;
+  total.value = res.total;
+};
+
+onMounted(() => {
+  loadBanners();
+});
+</script>
+```
+
+在 Pinia store 中使用时：
 
 ```ts
-import {getBannerList} from '@/http/banner';
+// src/stores/banner.ts
+import { defineStore } from 'pinia';
+import { getBannerList } from '@/http/banner';
+import type { Banner } from '@/interfaces/banner/model';
 
-const onLoad = async () => {
-  const res = await getBannerList({page: 1, pageSize: 10});
-  // 这里的 res 类型已经是 GetBannerListResponse
-};
+export const useBannerStore = defineStore('banner', {
+  state: () => ({
+    banners: [] as Banner[],
+    total: 0,
+    loading: false,
+  }),
+  actions: {
+    async fetchBannerList(params: { page: number; pageSize: number }) {
+      this.loading = true;
+      try {
+        const res = await getBannerList(params);
+        this.banners = res.list;
+        this.total = res.total;
+      } finally {
+        this.loading = false;
+      }
+    },
+  },
+});
 ```
 
 ---
