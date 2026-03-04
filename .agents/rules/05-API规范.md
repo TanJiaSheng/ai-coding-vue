@@ -7,10 +7,10 @@ description: 项目的 API 规范，包括接口请求封装、函数命名约�
 
 ## 接口请求规范
 
-- 接口请求必须使用 `src/http` 目录下的请求函数
+- 接口请求必须使用 `src/utils/request` 目录下的请求函数
 - 使用 `axios` 进行请求封装
-- 所有接口集中在 `src/http/<Name>.ts` 文件中
-- 使用 TS 类型定义 Params/Body/Response，放在 `src/interfaces/<Name>/api.ts` 下
+- 所有接口集中在 `src/api/<Name>/index.ts` 文件中
+- 使用 TS 类型定义 Params/Body/Response，放在 `src/api/<Name>/model.ts` 下
 - 接口基于 Token 认证，统一使用请求拦截器的 auth 配置
 
 如需查看完整示例与落地步骤，请使用技能文件：
